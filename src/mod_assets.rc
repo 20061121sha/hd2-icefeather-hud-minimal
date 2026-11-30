@@ -1,0 +1,52 @@
+// ============================================================================
+// 冰羽绫纱整合包 无背景极简透明版 (C++20 原生极速版 - Build b26568081)
+// 文件: src/mod_assets.rc
+// 说明:
+//   极简透明版彻底移除所有背景立绘、12 位白玉角色头像与斜纹卡片资源，
+//   仅嵌入 1 张 1024x1024 纯净原生图标无损图集 (RCDATA#201, 含顶排 4 补给 +
+//   Zone A 67 枚原生 PNG + Zone B 40 槽空白动态热载区) 与原版脑叶公司重甲/Boss
+//   距离警报双音频 (RCDATA#204/205)。彻底摒弃任何 Stingray .patch 挂载，
+//   从物理根源杜绝 0xA14E8DFA2CD117E2 (Lua) 在 Build b26568081 下的闪退问题。
+// ============================================================================
+
+#pragma code_page(65001)
+
+1 VERSIONINFO
+FILEVERSION 6,8,6,0
+PRODUCTVERSION 6,8,6,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x2L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Icefeather Native C++20 Modding Team"
+            VALUE "FileDescription", "冰羽绫纱整合包 无背景极简透明版 (C++20 原生极速零Lua版 - 适配 Helldivers 2 Build b26568081)"
+            VALUE "FileVersion", "6.8.6.0"
+            VALUE "InternalName", "icefeather_hud_suite.dll"
+            VALUE "LegalCopyright", "MIT License Credits: SkyeShade (HD2Runtime) & FireScallion (DRIVER HUD)"
+            VALUE "OriginalFilename", "icefeather_hud_suite.dll"
+            VALUE "ProductName", "冰羽绫纱整合包 无背景极简透明版 (C++20 原生极速)"
+            VALUE "ProductVersion", "6.8.6-minimal-cpp20-b26568081"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
+
+// 可选无损 RCDATA 载荷（需本地运行 tools_generate_minimal_assets.py 生成 .deflate 载荷并传入 -DICEFEATHER_EMBED_RCDATA_BLOBS；
+// 未嵌入载荷时，运行时自动使用内建 DecodeNativeIconsFallback1024RGBA 与 kBuiltinBeep 零依赖回退）
+#ifdef ICEFEATHER_EMBED_RCDATA_BLOBS
+// 极简透明版 100% 无损原生图标 1024x1024 RGBA8888 Deflate 压缩图集资源 (零立绘、零头像、零 BC3 失真)
+201 RCDATA "render/res_blobs/native_icons1024_rgba.deflate"
+
+// 距离警报双长音轨无损 Raw-Deflate 直嵌资源 (16kHz 16-bit Mono PCM WAV)
+204 RCDATA "audio/res_blobs/proximity_normal_wav.deflate"
+205 RCDATA "audio/res_blobs/proximity_boss_wav.deflate"
+#endif

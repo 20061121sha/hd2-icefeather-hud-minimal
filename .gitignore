@@ -1,0 +1,35 @@
+# Build outputs
+build/
+dist/
+*.dll
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.res
+*.pdb
+*.exp
+*.ilk
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local generated previews, configs, secrets, and optional binary payloads
+*.png
+*.ini
+*.deflate
+*.wav
+*.zip
+assets/
+.env
+.env.*
+.gemini/
+
+# Editor / IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
